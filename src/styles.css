@@ -1,0 +1,707 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * WiT Club design system.
+ * Only the logo's own teal-to-blue, light pink, and white. Text is a dark shade of the logo blue.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Karla", "Helvetica Neue", Helvetica, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-logo-teal: var(--logo-teal);
+  --color-logo-blue: var(--logo-blue);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-blush-deep: var(--blush-deep);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-bright: var(--teal-bright);
+  --color-teal-glow: var(--teal-glow);
+
+  --shadow-soft: 0 22px 48px -30px oklch(0.2836 0.0467 228.61 / 0.45);
+  --shadow-lift: 0 34px 70px -32px oklch(0.581 0.1074 222.08 / 0.55);
+  --shadow-blush: 0 26px 54px -26px oklch(0.7844 0.0937 352 / 0.65);
+}
+
+:root {
+  --radius: 0.9rem;
+
+  /* The logo runs from this teal to this blue. */
+  --logo-teal: #009aa6;
+  --logo-blue: #0072bc;
+
+  --cream: oklch(1 0 0);
+  --cream-deep: var(--blush-soft);
+  --blush: #f9cfe0;
+  --blush-soft: #fdeef4;
+  --blush-deep: #f4aecb;
+  --teal-deep: #07405c;
+  --teal-bright: var(--logo-teal);
+  --teal-glow: var(--logo-teal);
+
+  --background: var(--cream);
+  --foreground: #07344b;
+  --card: oklch(1 0 0);
+  --card-foreground: #07344b;
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: #0076a8;
+  --primary-foreground: #ffffff;
+  --secondary: var(--blush-soft);
+  --secondary-foreground: #07405c;
+  --muted: var(--cream-deep);
+  --muted-foreground: #2f5a6e;
+  --accent: var(--blush);
+  --accent-foreground: #07344b;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: var(--blush);
+  --input: #f4c3d7;
+  --ring: #0076a8;
+  --chart-1: #0076a8;
+  --chart-2: #f4aecb;
+  --chart-3: var(--logo-teal);
+  --chart-4: #f9cfe0;
+  --chart-5: #07405c;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #07344b;
+  --sidebar-primary: #0076a8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--blush-soft);
+  --sidebar-accent-foreground: #07344b;
+  --sidebar-border: var(--blush);
+  --sidebar-ring: #0076a8;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.2 0.03 228);
+  --foreground: oklch(0.96 0.012 78);
+  --card: oklch(0.26 0.035 228);
+  --card-foreground: oklch(0.96 0.012 78);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.7426 0.1267 204.65);
+  --primary-foreground: oklch(0.2 0.03 228);
+  --secondary: oklch(0.32 0.04 350);
+  --secondary-foreground: oklch(0.96 0.012 78);
+  --muted: oklch(0.3 0.025 228);
+  --muted-foreground: oklch(0.78 0.03 350);
+  --accent: oklch(0.42 0.07 350);
+  --accent-foreground: oklch(0.96 0.012 78);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.7426 0.1267 204.65);
+  --chart-1: oklch(0.7426 0.1267 204.65);
+  --chart-2: oklch(0.7844 0.0937 352);
+  --chart-3: oklch(0.6611 0.1196 219.08);
+  --chart-4: oklch(0.8748 0.0606 353.22);
+  --chart-5: oklch(0.96 0.012 78);
+  --sidebar: oklch(0.26 0.035 228);
+  --sidebar-foreground: oklch(0.96 0.012 78);
+  --sidebar-primary: oklch(0.7426 0.1267 204.65);
+  --sidebar-primary-foreground: oklch(0.2 0.03 228);
+  --sidebar-accent: oklch(0.32 0.04 350);
+  --sidebar-accent-foreground: oklch(0.96 0.012 78);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.7426 0.1267 204.65);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Karla", "Helvetica Neue", Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: var(--blush);
+    color: var(--teal-deep);
+  }
+}
+
+/* ---------- decorative helpers ---------- */
+
+.wit-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.wit-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.wit-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wit-reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.wit-float {
+  animation: wit-float 16s ease-in-out infinite;
+}
+
+.wit-float-slow {
+  animation: wit-float 24s ease-in-out infinite reverse;
+}
+
+@keyframes wit-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -26px, 0) scale(1.06);
+  }
+}
+
+/* Slightly deeper than the logo so white text on it stays readable. */
+.wit-gradient {
+  background-image: linear-gradient(120deg, #007f91, var(--logo-blue));
+}
+
+.wit-gradient-text {
+  background-image: linear-gradient(110deg, var(--logo-teal), var(--logo-blue));
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- typed motto ---------- */
+
+.wit-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  border-radius: 1px;
+  background-color: var(--blush-deep);
+}
+
+.wit-caret {
+  animation: wit-blink 1s steps(1) infinite;
+}
+
+@keyframes wit-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- hero orbit ---------- */
+
+.wit-orbit {
+  animation: wit-spin 48s linear infinite;
+}
+
+.wit-orbit-icon {
+  translate: -50% -50%;
+  /* Turns against the ring so the icon stays upright. */
+  animation: wit-spin 48s linear infinite reverse;
+}
+
+.wit-halo {
+  animation: wit-halo 3.6s ease-out infinite;
+}
+
+@keyframes wit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes wit-halo {
+  from {
+    scale: 1;
+    opacity: 0.8;
+  }
+  to {
+    scale: 1.35;
+    opacity: 0;
+  }
+}
+
+/* ---------- partner loop ---------- */
+
+.wit-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.wit-marquee-group {
+  min-width: 100%;
+  justify-content: space-around;
+  animation: wit-marquee 45s linear infinite;
+}
+
+/* Holds still under the pointer so a logo can be looked at, then carries on by itself. */
+.wit-marquee:hover .wit-marquee-group {
+  animation-play-state: paused;
+}
+
+@keyframes wit-marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- committee ---------- */
+
+.wit-committee > * {
+  position: relative;
+}
+
+.wit-committee > :is(:hover, :focus-within) {
+  z-index: 10;
+}
+
+.wit-leader-card {
+  isolation: isolate;
+  transition:
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    color 0.3s ease,
+    box-shadow 0.45s ease;
+}
+
+.wit-leader-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(150deg, #007f91, var(--logo-blue));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.wit-leader-avatar {
+  transition:
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wit-committee:has(.wit-leader-card:hover) .wit-leader-card:not(:hover) {
+  scale: 0.95;
+  opacity: 0.7;
+}
+
+.wit-leader-card:is(:hover, :focus-visible) {
+  scale: 1.14;
+  color: #fff;
+  box-shadow: var(--shadow-lift);
+}
+
+.wit-leader-card:focus-visible {
+  outline: 3px solid var(--blush-deep);
+  outline-offset: 3px;
+}
+
+.wit-leader-card:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.wit-leader-card:is(:hover, :focus-visible) .wit-leader-avatar {
+  scale: 1.12;
+  rotate: -6deg;
+}
+
+@media (max-width: 639px) {
+  /* Full-width cards would run off a phone screen at the larger zoom. */
+  .wit-leader-card:is(:hover, :focus-visible) {
+    scale: 1.04;
+  }
+}
+
+/* ---------- cards, icons, links ---------- */
+
+.wit-feature-card {
+  transition:
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.wit-feature-card:hover {
+  translate: 0 -8px;
+  box-shadow: var(--shadow-lift);
+}
+
+.wit-feature-icon {
+  transition:
+    rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wit-feature-card:hover .wit-feature-icon {
+  rotate: -8deg;
+  scale: 1.12;
+}
+
+.wit-icon-pulse {
+  animation: wit-icon-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes wit-icon-pulse {
+  50% {
+    scale: 1.18;
+    rotate: 8deg;
+  }
+}
+
+.wit-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.wit-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  transform: skewX(-20deg);
+}
+
+.wit-shine:hover::after {
+  left: 130%;
+  transition: left 0.8s ease;
+}
+
+.wit-nav-link {
+  position: relative;
+}
+
+.wit-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blush-deep);
+  scale: 0 1;
+  transition: scale 0.3s ease;
+}
+
+.wit-nav-link:hover::after {
+  scale: 1 1;
+}
+
+.wit-drift {
+  animation: wit-drift 19s ease-in-out infinite;
+}
+
+.wit-tilt {
+  animation: wit-tilt 9s ease-in-out infinite;
+}
+
+@keyframes wit-drift {
+  33% {
+    translate: 16px -14px;
+    rotate: 10deg;
+  }
+  66% {
+    translate: -12px 12px;
+    rotate: -8deg;
+  }
+}
+
+@keyframes wit-tilt {
+  50% {
+    rotate: 22deg;
+    scale: 1.12;
+  }
+}
+
+/* ---------- illustrations ---------- */
+
+[class^="art-"],
+[class*=" art-"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.art-breathe {
+  animation: art-breathe 7s ease-in-out infinite;
+}
+.art-bob {
+  animation: art-bob 3.4s ease-in-out infinite;
+}
+.art-late {
+  animation-delay: -1.7s;
+}
+.art-twinkle {
+  animation: art-twinkle 2.2s ease-in-out infinite;
+}
+.art-beat {
+  animation: art-beat 1.6s ease-in-out infinite;
+}
+.art-typing {
+  animation: art-typing 1.2s ease-in-out infinite;
+}
+.art-sway {
+  transform-origin: 50% 100%;
+  animation: art-sway 4.2s ease-in-out infinite;
+}
+.art-look {
+  animation: art-sway 5s ease-in-out infinite;
+}
+.art-wave-flag {
+  transform-origin: 0 50%;
+  animation: art-flag 1.8s ease-in-out infinite;
+}
+.art-spin {
+  animation: wit-spin 12s linear infinite;
+}
+.art-dash {
+  stroke-dasharray: 5 7;
+  animation: art-dash 1.4s linear infinite;
+}
+.art-code {
+  transform-origin: 0 50%;
+  animation: art-code 3.6s ease-in-out infinite;
+}
+.art-coin {
+  animation: art-coin 2.6s ease-in infinite;
+}
+.art-blink {
+  animation: art-blink 4s linear infinite;
+}
+.art-shout {
+  transform-origin: 20% 60%;
+  animation: art-shout 1.6s ease-in-out infinite;
+}
+.art-sound {
+  animation: art-sound 1.6s ease-in-out infinite;
+}
+.art-confetti {
+  animation: art-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes art-breathe {
+  50% {
+    transform: rotate(8deg) scale(1.05);
+  }
+}
+@keyframes art-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes art-twinkle {
+  50% {
+    transform: scale(0.55) rotate(30deg);
+    opacity: 0.55;
+  }
+}
+@keyframes art-beat {
+  30% {
+    transform: scale(1.2);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+@keyframes art-typing {
+  30% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: none;
+  }
+}
+@keyframes art-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+@keyframes art-flag {
+  50% {
+    transform: skewY(-9deg) scaleX(0.9);
+  }
+}
+@keyframes art-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes art-code {
+  0%,
+  100% {
+    transform: scaleX(0.25);
+  }
+  40%,
+  75% {
+    transform: scaleX(1);
+  }
+}
+@keyframes art-coin {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  25% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(24px) scaleY(0.8);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translateY(30px) scaleY(0.2);
+    opacity: 0;
+  }
+}
+@keyframes art-blink {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes art-shout {
+  50% {
+    transform: rotate(-7deg) scale(1.03);
+  }
+}
+@keyframes art-sound {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wit-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [class^="art-"],
+  [class*=" art-"],
+  .wit-caret,
+  .wit-drift,
+  .wit-tilt,
+  .wit-float,
+  .wit-float-slow,
+  .wit-orbit,
+  .wit-orbit-icon,
+  .wit-halo,
+  .wit-icon-pulse {
+    animation: none;
+  }
+  /* Without motion, visitors scroll the partner row themselves. */
+  .wit-marquee {
+    overflow-x: auto;
+  }
+  .wit-marquee-group {
+    animation: none;
+  }
+  .wit-marquee-copy {
+    display: none;
+  }
+  .wit-leader-card,
+  .wit-leader-avatar,
+  .wit-feature-card,
+  .wit-feature-icon {
+    transition: none;
+  }
+}
