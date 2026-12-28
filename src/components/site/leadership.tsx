@@ -10,21 +10,59 @@ import {
   Sparkles,
   Star,
   Trophy,
+  UserRound,
   Users,
   Zap,
 } from "lucide-react";
 import { FloatingIcons } from "./floating-icons";
-import { CalendarArt, CrownArt, MedalArt, MegaphoneArt, PiggyArt } from "./illustrations";
+import {
+  CalendarArt,
+  CrownArt,
+  MedalArt,
+  MegaphoneArt,
+  PiggyArt,
+  type Illustration,
+} from "./illustrations";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-// `place` arranges the wide-screen row: the president in the middle, everyone else to the sides.
-const ROLES = [
-  { name: "President", Art: CrownArt, place: "lg:order-3" },
-  { name: "Vice President", Art: MedalArt, place: "lg:order-2 lg:mt-8" },
-  { name: "Events Manager", Art: CalendarArt, place: "lg:order-4 lg:mt-8" },
-  { name: "Treasurer", Art: PiggyArt, place: "lg:order-1 lg:mt-16" },
-  { name: "Communications & PR", Art: MegaphoneArt, place: "lg:order-5 lg:mt-16" },
+type Member = {
+  name: string;
+  role: string;
+  /** The animated drawing on the tag at the top of the photo. */
+  Art: Illustration;
+  /** Arranges the wide-screen row: the president in the middle, everyone else to the sides. */
+  place: string;
+  /** Put the picture in public/team/ and add its path here, such as "/team/ineza.jpg". */
+  photo?: string;
+};
+
+const MEMBERS: Member[] = [
+  { name: "Ineza Promise Izere", role: "President", Art: CrownArt, place: "lg:order-3" },
+  {
+    name: "Nionou dite Fadimata Diallo",
+    role: "Vice-President",
+    Art: MedalArt,
+    place: "lg:order-2 lg:mt-8",
+  },
+  {
+    name: "Emnet Mamo Kibret",
+    role: "Event Planner",
+    Art: CalendarArt,
+    place: "lg:order-4 lg:mt-8",
+  },
+  {
+    name: "Orimadegun Hameedah",
+    role: "Treasurer",
+    Art: PiggyArt,
+    place: "lg:order-1 lg:mt-16",
+  },
+  {
+    name: "Uwimbabazi Keza",
+    role: "Communications & PR",
+    Art: MegaphoneArt,
+    place: "lg:order-5 lg:mt-16",
+  },
 ];
 
 export function Leadership() {
@@ -51,24 +89,44 @@ export function Leadership() {
           eyebrow="Our Leadership"
           title="The committee behind the club"
           Icon={Users}
-          intro="The students who keep WiT running. Profiles are being confirmed and will appear here soon."
+          intro="The students who keep WiT running."
         />
 
         <div className="wit-committee mt-16 flex flex-wrap justify-center gap-6 lg:flex-nowrap lg:items-start lg:gap-5">
-          {ROLES.map((role, i) => (
+          {MEMBERS.map(({ name, role, Art, place, photo }, i) => (
             <Reveal
-              key={role.name}
+              key={role}
               delay={i * 90}
-              className={`w-full sm:w-[calc(50%-0.75rem)] lg:w-1/5 ${role.place}`}
+              className={`w-full sm:w-[calc(50%-0.75rem)] lg:w-1/5 ${place}`}
             >
               <article
                 tabIndex={0}
-                aria-label={role.name}
-                className="wit-leader-card relative flex h-full min-h-64 flex-col items-center justify-center overflow-hidden rounded-3xl border border-blush bg-white px-4 py-8 text-center shadow-soft"
+                aria-label={`${name}, ${role}`}
+                className="wit-leader-card relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-blush bg-white px-4 pb-7 pt-14 text-center shadow-soft"
               >
-                <role.Art className="wit-leader-avatar h-32 w-32" />
-                <h3 className="relative mt-5 text-xl font-semibold leading-snug">{role.name}</h3>
-                <p className="relative mt-2 text-sm opacity-80">Name coming soon</p>
+                <div className="relative w-full max-w-44">
+                  <div className="grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-linear-to-br from-blush-soft via-blush to-logo-teal/25">
+                    {photo ? (
+                      <img
+                        src={photo}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <UserRound
+                        className="h-20 w-20 text-primary/40"
+                        strokeWidth={1.4}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <span className="wit-leader-avatar absolute -top-10 left-1/2 grid h-20 w-20 -translate-x-1/2 place-items-center rounded-full border-2 border-blush bg-white shadow-soft">
+                    <Art className="h-16 w-16" />
+                  </span>
+                </div>
+                <h3 className="relative mt-5 text-xl font-semibold leading-snug">{name}</h3>
+                <p className="relative mt-2 text-sm opacity-80">{role}</p>
               </article>
             </Reveal>
           ))}

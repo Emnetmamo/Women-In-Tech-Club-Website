@@ -86,6 +86,8 @@ Until a key is set, the form opens the visitor's own email app with the message 
 ## Where things are
 
 - `src/content/news.ts`: the stories on the news page (copy an entry to add one)
+- `src/components/site/leadership.tsx`: the committee's names, roles and photos (put pictures in
+  `public/team/`, then add each one's path as `photo`)
 - `src/components/site/illustrations.tsx`: the animated card illustrations
 - `src/components/site/`: the sections of the page (hero, purpose, partners, leadership, contact)
 - `src/routes/__root.tsx`: page title, description, fonts
