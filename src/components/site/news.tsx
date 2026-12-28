@@ -30,24 +30,29 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 });
 
 function NewsCard({ item, featured = false }: { item: NewsItem; featured?: boolean }) {
-  return (
-    <a
-      href={item.href}
-      target="_blank"
-      rel="noreferrer"
-      className={`wit-feature-card group flex h-full flex-col overflow-hidden rounded-3xl border border-blush bg-white shadow-soft focus-visible:outline-2 focus-visible:outline-primary ${
-        featured ? "md:flex-row" : ""
-      }`}
-    >
-      <div
-        className={`grid place-items-center bg-linear-to-br from-blush-soft to-blush ${
-          featured ? "py-10 md:w-2/5" : "py-8"
-        }`}
-      >
-        <item.Art
-          className={`wit-feature-icon ${featured ? "h-44 w-44 md:h-56 md:w-56" : "h-32 w-32"}`}
-        />
-      </div>
+  const className = `wit-feature-card group flex h-full flex-col overflow-hidden rounded-3xl border border-blush bg-white shadow-soft focus-visible:outline-2 focus-visible:outline-primary ${
+    featured ? "md:flex-row" : ""
+  }`;
+
+  const content = (
+    <>
+      {item.photo ? (
+        <div
+          className={`relative shrink-0 bg-blush-soft ${featured ? "h-64 md:h-auto md:min-h-80 md:w-2/5" : "h-48"}`}
+        >
+          <img src={item.photo} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+      ) : (
+        <div
+          className={`grid place-items-center bg-linear-to-br from-blush-soft to-blush ${
+            featured ? "py-10 md:w-2/5" : "py-8"
+          }`}
+        >
+          <item.Art
+            className={`wit-feature-icon ${featured ? "h-44 w-44 md:h-56 md:w-56" : "h-32 w-32"}`}
+          />
+        </div>
+      )}
       <div className={`flex flex-1 flex-col ${featured ? "justify-center p-8 md:p-12" : "p-7"}`}>
         <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="wit-gradient rounded-full px-3 py-1 font-semibold text-white">
@@ -56,31 +61,43 @@ function NewsCard({ item, featured = false }: { item: NewsItem; featured?: boole
           <time dateTime={item.date}>{dateFormat.format(new Date(item.date))}</time>
         </p>
         <h2
-          className={`mt-4 font-semibold leading-snug text-foreground transition-colors group-hover:text-primary ${
-            featured ? "text-2xl md:text-4xl" : "text-xl"
-          }`}
+          className={`mt-4 font-semibold leading-snug text-foreground transition-colors ${
+            item.href ? "group-hover:text-primary" : ""
+          } ${featured ? "text-2xl md:text-4xl" : "text-xl"}`}
         >
           {item.title}
         </h2>
-        <p className={`mt-3 leading-relaxed text-muted-foreground ${featured ? "text-lg" : ""}`}>
+        <p
+          className={`mt-3 whitespace-pre-line leading-relaxed text-muted-foreground ${featured ? "text-lg" : ""}`}
+        >
           {item.summary}
         </p>
-        <span
-          className={`inline-flex items-center gap-1.5 pt-5 font-semibold text-primary ${featured ? "" : "mt-auto"}`}
-        >
-          Read more
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </span>
+        {item.href ? (
+          <span
+            className={`inline-flex items-center gap-1.5 pt-5 font-semibold text-primary ${featured ? "" : "mt-auto"}`}
+          >
+            Read more
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        ) : null}
       </div>
+    </>
+  );
+
+  return item.href ? (
+    <a href={item.href} target="_blank" rel="noreferrer" className={className}>
+      {content}
     </a>
+  ) : (
+    <article className={className}>{content}</article>
   );
 }
 
 export function News() {
-  const [latest, ...older] = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+  const [latest, ...older] = NEWS;
 
   return (
     <section id="top" className="relative overflow-hidden pb-24 pt-32 md:pb-32 md:pt-40">
@@ -125,7 +142,7 @@ export function News() {
         ) : null}
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {older.map((item, i) => (
-            <Reveal key={item.href} delay={i * 110}>
+            <Reveal key={item.id} delay={i * 110}>
               <NewsCard item={item} />
             </Reveal>
           ))}

@@ -59,9 +59,31 @@ bun run preview  # look at the finished site
 | `Cannot find module`, or imports underlined red | Run `bun install`.                                                              |
 | The terminal says it can't find `package.json`  | Use **File > Open Folder** to open the folder that contains `package.json`.     |
 
+## Add news
+
+Use the form at [app.pagescms.org](https://app.pagescms.org). Nobody has to touch the code.
+
+**Set it up once**, with a GitHub account that can change this repository:
+
+1. Sign in with GitHub and install the Pages CMS app on this repository when it asks.
+2. Open the repository, on the `main` branch.
+3. Under **Collaborators**, invite the people who write the news by email. They don't need a GitHub
+   account.
+
+**Add a story:** open **News**, add an entry, fill in the form and save. The host rebuilds the site
+and the story appears after a few minutes.
+
+If a story has a mistake that the form didn't catch, the build stops with a message naming the file,
+and the live site stays as it was. To add a story without the form, copy a file in
+`src/content/news/` and change the text. Photos go in `public/photos/`.
+
 ## Put it online
 
-Connect the repository to a static host such as Vercel, Netlify or Cloudflare Pages, and set:
+**On Vercel**, import the repository at [vercel.com/new](https://vercel.com/new) and choose
+**Deploy**. The settings are already in `vercel.json`. After that, every change to `main` goes live
+by itself.
+
+**On another static host**, such as Netlify or Cloudflare Pages, connect the repository and set:
 
 | Setting          | Value           |
 | ---------------- | --------------- |
@@ -85,7 +107,9 @@ Until a key is set, the form opens the visitor's own email app with the message 
 
 ## Where things are
 
-- `src/content/news.ts`: the stories on the news page (copy an entry to add one)
+- `src/content/news/`: the stories on the news page, one file each
+- `src/content/news.ts`: reads and checks those files
+- `.pages.yml`: the news form; keep its fields the same as in `src/content/news.ts`
 - `src/components/site/leadership.tsx`: the committee's names, roles and photos (put pictures in
   `public/team/`, then add each one's path as `photo`)
 - `src/components/site/illustrations.tsx`: the animated card illustrations

@@ -1,0 +1,76 @@
+# The news form at https://app.pagescms.org. It saves each story as a file in src/content/news/.
+# src/content/news.ts reads those files, so keep the fields, kinds and drawings the same in both.
+media:
+  input: public/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 4MB
+  rename: safe
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: src/content/news
+    format: json
+    filename: "{date}-{primary}.json"
+    view:
+      fields: [title, kind, date]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        options:
+          maxlength: 100
+      - name: date
+        label: Date
+        description: The newest story is shown largest, at the top of the page.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options:
+          values: [Event, Story, Award]
+      - name: summary
+        label: Summary
+        description: One or two sentences about what happened.
+        type: text
+        required: true
+        options:
+          maxlength: 400
+      - name: href
+        label: Link
+        description: A page where people can read more. Leave it empty if there isn't one.
+        type: string
+        pattern:
+          regex: "^(https?://\\S+)?$"
+          message: Start the link with https://
+      - name: photo
+        label: Photo
+        description: Wide photos work best. Without one, the drawing below is shown.
+        type: image
+      - name: drawing
+        label: Drawing
+        description: Shown when there is no photo.
+        type: select
+        default: newspaper
+        options:
+          values:
+            - { value: newspaper, label: Newspaper }
+            - { value: calendar, label: Calendar }
+            - { value: medal, label: Medal }
+            - { value: megaphone, label: Megaphone }
+            - { value: laptop, label: Laptop }
+            - { value: people, label: People }
+            - { value: flowers, label: Flowers }
