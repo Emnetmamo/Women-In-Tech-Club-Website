@@ -33,33 +33,43 @@ type Member = {
   Art: Illustration;
   /** Arranges the wide-screen row: the president in the middle, everyone else to the sides. */
   place: string;
-  /** Put the picture in public/team/ and add its path here, such as "/team/ineza.jpg". */
+  /** Put the picture in public/team/ and add its path here, such as "/team/promise.webp". */
   photo?: string;
 };
 
 const MEMBERS: Member[] = [
-  { name: "Ineza Promise Izere", role: "President", Art: CrownArt, place: "lg:order-3" },
+  {
+    name: "Ineza Promise Izere",
+    role: "President",
+    photo: "/team/promise.webp",
+    Art: CrownArt,
+    place: "lg:order-3",
+  },
   {
     name: "Nionou dite Fadimata Diallo",
     role: "Vice-President",
+    photo: "/team/fadimata.webp",
     Art: MedalArt,
     place: "lg:order-2 lg:mt-8",
   },
   {
     name: "Emnet Mamo Kibret",
     role: "Event Planner",
+    photo: "/team/emnet.webp",
     Art: CalendarArt,
     place: "lg:order-4 lg:mt-8",
   },
   {
     name: "Orimadegun Hameedah",
     role: "Treasurer",
+    photo: "/team/hameedah.webp",
     Art: PiggyArt,
     place: "lg:order-1 lg:mt-16",
   },
   {
     name: "Uwimbabazi Keza",
     role: "Communications & PR",
+    photo: "/team/keza.webp",
     Art: MegaphoneArt,
     place: "lg:order-5 lg:mt-16",
   },
@@ -102,7 +112,7 @@ export function Leadership() {
               <article
                 tabIndex={0}
                 aria-label={`${name}, ${role}`}
-                className="wit-leader-card relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-blush bg-white px-4 pb-7 pt-14 text-center shadow-soft"
+                className="wit-leader-card relative flex h-full flex-col items-center overflow-hidden rounded-3xl border border-blush bg-white px-4 pb-7 pt-12 text-center shadow-soft"
               >
                 <div className="relative w-full max-w-44">
                   <div className="grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-linear-to-br from-blush-soft via-blush to-logo-teal/25">
@@ -121,8 +131,8 @@ export function Leadership() {
                       />
                     )}
                   </div>
-                  <span className="wit-leader-avatar absolute -top-10 left-1/2 grid h-20 w-20 -translate-x-1/2 place-items-center rounded-full border-2 border-blush bg-white shadow-soft">
-                    <Art className="h-16 w-16" />
+                  <span className="wit-leader-avatar absolute -left-3 -top-8 grid h-16 w-16 place-items-center rounded-full border-2 border-blush bg-white shadow-soft">
+                    <Art className="h-12 w-12" />
                   </span>
                 </div>
                 <h3 className="relative mt-5 text-xl font-semibold leading-snug">{name}</h3>
