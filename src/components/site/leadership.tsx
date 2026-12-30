@@ -53,10 +53,10 @@ const MEMBERS: Member[] = [
     place: "lg:order-2 lg:mt-8",
   },
   {
-    name: "Emnet Mamo Kibret",
-    role: "Event Planner",
-    photo: "/team/emnet.webp",
-    Art: CalendarArt,
+    name: "Uwimbabazi Keza",
+    role: "Communications & PR",
+    photo: "/team/keza.webp",
+    Art: MegaphoneArt,
     place: "lg:order-4 lg:mt-8",
   },
   {
@@ -67,10 +67,10 @@ const MEMBERS: Member[] = [
     place: "lg:order-1 lg:mt-16",
   },
   {
-    name: "Uwimbabazi Keza",
-    role: "Communications & PR",
-    photo: "/team/keza.webp",
-    Art: MegaphoneArt,
+    name: "Emnet Mamo Kibret",
+    role: "Event Planner",
+    photo: "/team/emnet.webp",
+    Art: CalendarArt,
     place: "lg:order-5 lg:mt-16",
   },
 ];
