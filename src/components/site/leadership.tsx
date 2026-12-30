@@ -50,28 +50,28 @@ const MEMBERS: Member[] = [
     role: "Vice-President",
     photo: "/team/fadimata.webp",
     Art: MedalArt,
-    place: "lg:order-2 lg:mt-8",
+    place: "lg:order-2 lg:translate-y-8",
   },
   {
     name: "Uwimbabazi Keza",
     role: "Communications & PR",
     photo: "/team/keza.webp",
     Art: MegaphoneArt,
-    place: "lg:order-4 lg:mt-8",
+    place: "lg:order-4 lg:translate-y-8",
   },
   {
     name: "Orimadegun Hameedah",
     role: "Treasurer",
     photo: "/team/hameedah.webp",
     Art: PiggyArt,
-    place: "lg:order-1 lg:mt-16",
+    place: "lg:order-1 lg:translate-y-16",
   },
   {
     name: "Emnet Mamo Kibret",
     role: "Event Planner",
     photo: "/team/emnet.webp",
     Art: CalendarArt,
-    place: "lg:order-5 lg:mt-16",
+    place: "lg:order-5 lg:translate-y-16",
   },
 ];
 
@@ -102,7 +102,7 @@ export function Leadership() {
           intro="The students who keep WiT running."
         />
 
-        <div className="wit-committee mt-16 flex flex-wrap justify-center gap-6 lg:flex-nowrap lg:items-start lg:gap-5">
+        <div className="wit-committee mt-16 flex flex-wrap justify-center gap-6 lg:flex-nowrap lg:gap-5 lg:pb-16">
           {MEMBERS.map(({ name, role, Art, place, photo }, i) => (
             <Reveal
               key={role}
@@ -135,8 +135,12 @@ export function Leadership() {
                     <Art className="h-12 w-12" />
                   </span>
                 </div>
-                <h3 className="relative mt-5 text-xl font-semibold leading-snug">{name}</h3>
-                <p className="relative mt-2 text-sm opacity-80">{role}</p>
+                <h3 className="relative mt-5 text-xl font-semibold leading-snug lg:text-lg xl:text-xl">
+                  {name}
+                </h3>
+                <p className="relative mt-2 text-sm opacity-80 lg:text-[0.8125rem] xl:text-sm">
+                  {role}
+                </p>
               </article>
             </Reveal>
           ))}
